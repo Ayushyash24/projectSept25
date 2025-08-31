@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counselor Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav" id="topNav">
+        <div class="nav-left">
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1 class="nav-title">Counselor Dashboard</h1>
+        </div>
+        
+        <div class="nav-right">
+            <div class="status-toggle" id="statusToggle">
+                <div class="status-indicator available"></div>
+                <span class="status-text">Available</span>
+                <div class="status-dropdown">
+                    <div class="status-option" data-status="available">
+                        <div class="status-dot available"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="status-option" data-status="busy">
+                        <div class="status-dot busy"></div>
+                        <span>Busy</span>
+                    </div>
+                    <div class="status-option" data-status="offline">
+                        <div class="status-dot offline"></div>
+                        <span>Offline</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="notification-bell" id="notificationBell">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 19V20H3V19L5 17V11C5 7.9 7.03 5.17 10 4.29C10 4.19 10 4.1 10 4C10 2.9 10.9 2 12 2C13.1 2 14 2.9 14 4C14 4.1 14 4.19 14 4.29C16.97 5.17 19 7.9 19 11V17L21 19ZM14 21C14 22.1 13.1 23 12 23C10.9 23 10 22.1 10 21" fill="currentColor"/>
+                </svg>
+                <span class="notification-badge">5</span>
+            </div>
+            
+            <div class="profile-section">
+                <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" alt="Profile" class="profile-image">
+                <div class="profile-info">
+                    <span class="profile-name">Dr. Sarah Wilson</span>
+                    <span class="profile-role">Senior Counselor</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt="Profile" class="sidebar-profile-image">
+            <div class="sidebar-profile-info">
+                <h3>Dr. Sarah Wilson</h3>
+                <p>Senior Counselor</p>
+                <div class="rating">
+                    <span>⭐⭐⭐⭐⭐</span>
+                    <span>4.9/5</span>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M3 13H11V3H3V13ZM3 21H11V15H3V21ZM13 21H21V11H13V21ZM13 3V9H21V3H13Z" fill="currentColor"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="profile">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="currentColor"/>
+                </svg>
+                <span>Profile</span>
+            </a>
+            <a href="#" class="nav-item" data-section="appointments">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M19 3H18V1H16V3H8V1H6V3H5C3.89 3 3.01 3.9 3.01 5L3 19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V8H19V19Z" fill="currentColor"/>
+                </svg>
+                <span>Appointments</span>
+            </a>
+            <a href="#" class="nav-item" data-section="students">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3L1 9L5 11.18V17.18L12 21L19 17.18V11.18L21 10.09V17H23V9L12 3ZM18.82 9L12 12.72L5.18 9L12 5.28L18.82 9ZM17 15.99L12 18.72L7 15.99V12.27L12 15L17 12.27V15.99Z" fill="currentColor"/>
+                </svg>
+                <span>Students</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="quick-stats">
+                <div class="quick-stat">
+                    <span class="quick-stat-value" data-value="95">0%</span>
+                    <span class="quick-stat-label">Satisfaction Rate</span>
+                </div>
+                <div class="quick-stat">
+                    <span class="quick-stat-value" data-value="847">0</span>
+                    <span class="quick-stat-label">Total Students</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Dashboard Section -->
+        <div class="content-section active" id="dashboardSection">
+            <div class="dashboard-header">
+                <h1>Welcome back, Dr. Wilson!</h1>
+                <p>Here's what's happening with your counseling practice today.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card earnings">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2V4.21C13.06 4.69 14 5.73 14 7C14 8.27 13.06 9.31 12 9.79V22L18 16V8C18 4.69 15.31 2 12 2ZM12 7C11.45 7 11 6.55 11 6S11.45 5 12 5S13 5.45 13 6S12.55 7 12 7Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Today's Earnings</h3>
+                        <div class="stat-value" data-value="520">$0</div>
+                        <div class="stat-change positive">8 sessions completed</div>
+                    </div>
+                </div>
+
+                <div class="stat-card students-today">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M16 4C16.55 4 17 4.45 17 5S16.55 6 16 6H8C7.45 6 7 5.55 7 5S7.45 4 8 4H16ZM3 18V16H21V18H3ZM21 11V13H3V11H21Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Students Today</h3>
+                        <div class="stat-value" data-value="8">0</div>
+                        <div class="stat-change neutral">Out of 10 scheduled</div>
+                    </div>
+                </div>
+
+                <div class="stat-card students-month">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3L1 9L5 11.18V17.18L12 21L19 17.18V11.18L21 10.09V17H23V9L12 3ZM18.82 9L12 12.72L5.18 9L12 5.28L18.82 9ZM17 15.99L12 18.72L7 15.99V12.27L12 15L17 12.27V15.99Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Students This Month</h3>
+                        <div class="stat-value" data-value="187">0</div>
+                        <div class="stat-change positive">+15% increase</div>
+                    </div>
+                </div>
+
+                <div class="stat-card total-earnings">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M7 15H9C9 16.08 10.37 17 12 17C13.63 17 15 16.08 15 15C15 13.9 13.96 13.5 11.76 12.97C9.64 12.44 7 11.78 7 9C7 7.21 8.47 5.69 10.5 5.18V3H13.5V5.18C15.53 5.69 17 7.21 17 9H15C15 7.92 13.63 7 12 7C10.37 7 9 7.92 9 9C9 10.1 10.04 10.5 12.24 11.03C14.36 11.56 17 12.22 17 15C17 16.79 15.53 18.31 13.5 18.82V21H10.5V18.82C8.47 18.31 7 16.79 7 15Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Monthly Earnings</h3>
+                        <div class="stat-value" data-value="12850">$0</div>
+                        <div class="stat-change positive">+12% from last month</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Schedule -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>Today's Schedule</h2>
+                    <span class="card-subtitle">8 students attended</span>
+                </div>
+                
+                <div class="schedule-grid">
+                    <div class="appointment-card completed">
+                        <div class="appointment-time">09:00 AM</div>
+                        <div class="appointment-details">
+                            <div class="student-info">
+                                <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="Student" class="student-avatar">
+                                <div>
+                                    <h4>Emma Johnson</h4>
+                                    <span>Academic Counseling</span>
+                                </div>
+                            </div>
+                            <div class="appointment-status completed">✓ Completed</div>
+                        </div>
+                    </div>
+
+                    <div class="appointment-card completed">
+                        <div class="appointment-time">10:30 AM</div>
+                        <div class="appointment-details">
+                            <div class="student-info">
+                                <img src="https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="Student" class="student-avatar">
+                                <div>
+                                    <h4>Michael Chen</h4>
+                                    <span>Career Guidance</span>
+                                </div>
+                            </div>
+                            <div class="appointment-status completed">✓ Completed</div>
+                        </div>
+                    </div>
+
+                    <div class="appointment-card active">
+                        <div class="appointment-time">12:00 PM</div>
+                        <div class="appointment-details">
+                            <div class="student-info">
+                                <img src="https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="Student" class="student-avatar">
+                                <div>
+                                    <h4>Sofia Rodriguez</h4>
+                                    <span>Personal Development</span>
+                                </div>
+                            </div>
+                            <div class="appointment-status active">● In Progress</div>
+                        </div>
+                    </div>
+
+                    <div class="appointment-card upcoming">
+                        <div class="appointment-time">02:00 PM</div>
+                        <div class="appointment-details">
+                            <div class="student-info">
+                                <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="Student" class="student-avatar">
+                                <div>
+                                    <h4>David Kim</h4>
+                                    <span>Study Skills</span>
+                                </div>
+                            </div>
+                            <div class="appointment-status upcoming">⏰ Upcoming</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Earnings Chart -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>Earnings Overview</h2>
+                    <span class="card-subtitle">Last 7 days</span>
+                </div>
+                <div class="earnings-chart">
+                    <div class="chart-bar" data-height="60">
+                        <div class="bar"></div>
+                        <span>Mon</span>
+                    </div>
+                    <div class="chart-bar" data-height="45">
+                        <div class="bar"></div>
+                        <span>Tue</span>
+                    </div>
+                    <div class="chart-bar" data-height="80">
+                        <div class="bar"></div>
+                        <span>Wed</span>
+                    </div>
+                    <div class="chart-bar" data-height="35">
+                        <div class="bar"></div>
+                        <span>Thu</span>
+                    </div>
+                    <div class="chart-bar" data-height="90">
+                        <div class="bar"></div>
+                        <span>Fri</span>
+                    </div>
+                    <div class="chart-bar" data-height="65">
+                        <div class="bar"></div>
+                        <span>Sat</span>
+                    </div>
+                    <div class="chart-bar" data-height="100">
+                        <div class="bar"></div>
+                        <span>Today</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="content-section" id="profileSection">
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>Profile Information</h2>
+                </div>
+                <div class="profile-content">
+                    <div class="profile-image-large">
+                        <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop" alt="Profile">
+                    </div>
+                    <div class="profile-details">
+                        <h3>Dr. Sarah Wilson</h3>
+                        <p class="profile-title">Senior Counselor</p>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="stat-number">5.2</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-number">4.9</span>
+                                <span class="stat-label">Rating</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-number">847</span>
+                                <span class="stat-label">Students Helped</span>
+                            </div>
+                        </div>
+                        <div class="specializations">
+                            <h4>Specializations</h4>
+                            <div class="specialization-tags">
+                                <span class="tag">Academic Planning</span>
+                                <span class="tag">Career Guidance</span>
+                                <span class="tag">Personal Development</span>
+                                <span class="tag">Study Skills</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointments Section -->
+        <div class="content-section" id="appointmentsSection">
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>All Appointments</h2>
+                    <button class="primary-btn">Schedule New</button>
+                </div>
+                <div class="appointments-list">
+                    <div class="appointment-item completed">
+                        <div class="appointment-info">
+                            <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="Student">
+                            <div>
+                                <h4>Emma Johnson</h4>
+                                <p>Academic Counseling</p>
+                            </div>
+                        </div>
+                        <div class="appointment-meta">
+                            <span class="appointment-date">Today, 09:00 AM</span>
+                            <span class="appointment-status completed">Completed</span>
+                        </div>
+                    </div>
+                    
+                    <div class="appointment-item active">
+                        <div class="appointment-info">
+                            <img src="https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="Student">
+                            <div>
+                                <h4>Sofia Rodriguez</h4>
+                                <p>Personal Development</p>
+                            </div>
+                        </div>
+                        <div class="appointment-meta">
+                            <span class="appointment-date">Today, 12:00 PM</span>
+                            <span class="appointment-status active">In Progress</span>
+                        </div>
+                    </div>
+                    
+                    <div class="appointment-item upcoming">
+                        <div class="appointment-info">
+                            <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="Student">
+                            <div>
+                                <h4>David Kim</h4>
+                                <p>Study Skills</p>
+                            </div>
+                        </div>
+                        <div class="appointment-meta">
+                            <span class="appointment-date">Today, 02:00 PM</span>
+                            <span class="appointment-status upcoming">Upcoming</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Students Section -->
+        <div class="content-section" id="studentsSection">
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>Students</h2>
+                    <div class="student-filters">
+                        <button class="filter-btn active">All</button>
+                        <button class="filter-btn">Active</button>
+                        <button class="filter-btn">Completed</button>
+                    </div>
+                </div>
+                <div class="students-grid">
+                    <div class="student-card">
+                        <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt="Student">
+                        <div class="student-details">
+                            <h4>Emma Johnson</h4>
+                            <p>Grade 12 • Academic Planning</p>
+                            <div class="student-progress">
+                                <span>Progress: 85%</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="85"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="student-actions">
+                            <button class="action-btn">View</button>
+                            <button class="action-btn">Message</button>
+                        </div>
+                    </div>
+
+                    <div class="student-card">
+                        <img src="https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt="Student">
+                        <div class="student-details">
+                            <h4>Michael Chen</h4>
+                            <p>Grade 11 • Career Guidance</p>
+                            <div class="student-progress">
+                                <span>Progress: 72%</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="72"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="student-actions">
+                            <button class="action-btn">View</button>
+                            <button class="action-btn">Message</button>
+                        </div>
+                    </div>
+
+                    <div class="student-card">
+                        <img src="https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt="Student">
+                        <div class="student-details">
+                            <h4>Sofia Rodriguez</h4>
+                            <p>Grade 10 • Personal Development</p>
+                            <div class="student-progress">
+                                <span>Progress: 58%</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="58"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="student-actions">
+                            <button class="action-btn">View</button>
+                            <button class="action-btn">Message</button>
+                        </div>
+                    </div>
+
+                    <div class="student-card">
+                        <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt="Student">
+                        <div class="student-details">
+                            <h4>David Kim</h4>
+                            <p>Grade 12 • Study Skills</p>
+                            <div class="student-progress">
+                                <span>Progress: 91%</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="91"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="student-actions">
+                            <button class="action-btn">View</button>
+                            <button class="action-btn">Message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
